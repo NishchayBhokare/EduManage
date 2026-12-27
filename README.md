@@ -267,6 +267,12 @@ Through the development of EduManage, I gained practical experience in:
 
 ---
 
+## 🚀 Project Development
+
+EduManage is a full-stack application built to demonstrate practical expertise in MEAN Stack development, modular architecture, RESTful APIs, secure authentication, and end-to-end application development.
+
+---
+
 ## 👨‍💻 Author
 
 ### Nishchay Bhokare
@@ -277,11 +283,6 @@ Software Developer | Angular | MEAN Stack | Problem Solving
 
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/NishchayBhokare)
 
----
-
-## 🚀 Project Development
-
-EduManage is a full-stack application built to demonstrate practical expertise in MEAN Stack development, modular architecture, RESTful APIs, secure authentication, and end-to-end application development.
 
 ---
 
