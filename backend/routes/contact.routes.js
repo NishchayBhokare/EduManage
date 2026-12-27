@@ -1,10 +1,11 @@
 const express = require('express');
 const {createContact, getContacts, deleteContact} = require('../controllers/contact.controller')
-const router = express.Router();
+const authMiddleware = require('../middleware/auth.middleware');
 
+const router = express.Router();
 router.post('/', createContact);
-router.get('/', getContacts);
-router.delete('/:id', deleteContact);
+router.get('/', authMiddleware, getContacts);
+router.delete('/:id', authMiddleware,  deleteContact);
 
 
 module.exports = router; 
