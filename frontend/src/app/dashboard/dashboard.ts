@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ContactDashboard } from './contact-dashboard/contact-dashboard';
 import { EventsDashboard } from './events-dashboard/events-dashboard';
 import { GalleryDashboard } from './gallery-dashboard/gallery-dashboard';
@@ -9,6 +9,7 @@ import { TeachersDashboard } from './teachers-dashboard/teachers-dashboard';
   selector: 'app-dashboard',
   imports: [TeachersDashboard],
   templateUrl: './dashboard.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dashboard.scss',
 })
 export class Dashboard {}
