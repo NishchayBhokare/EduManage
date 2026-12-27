@@ -279,9 +279,9 @@ Software Developer | Angular | MEAN Stack | Problem Solving
 
 ---
 
-## 🙏 Acknowledgements
+## 🚀 Project Development
 
-This project was developed as a hands-on full-stack learning initiative, with guidance from the MEAN Stack School Management System tutorial series by Bhardwaj Codes.
+EduManage is a full-stack application built to demonstrate practical expertise in MEAN Stack development, modular architecture, RESTful APIs, secure authentication, and end-to-end application development.
 
 ---
 
