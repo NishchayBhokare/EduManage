@@ -20,7 +20,7 @@ The project focuses on modular architecture, RESTful API development, secure aut
 
 ## ✨ Key Highlights
 
-- 🚀 Full-stack application built using Angular 20 and Node.js.
+- 🚀 Full-stack application built using Angular and Node.js.
 - 📊 Administrative dashboard supporting 5 functional modules.
 - 🔗 20+ RESTful API endpoints.
 - 🔐 JWT-based authentication and password hashing.
@@ -69,7 +69,7 @@ A centralized dashboard for managing school-related information.
 
 | Category | Technologies |
 |----------|-------------|
-| Frontend | Angular 20, TypeScript, HTML, CSS |
+| Frontend | Angular, TypeScript, HTML, CSS |
 | Backend | Node.js, Express.js |
 | Database | MongoDB, Mongoose |
 | Authentication | JSON Web Token (JWT), bcryptjs |
