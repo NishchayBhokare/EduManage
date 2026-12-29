@@ -29,9 +29,9 @@ const authRoutes = require('./routes/auth.routes');
 
 //Using Routes
 app.use('/api/contact',contactRoutes);
-app.use('/api/event', eventRoutes);
+app.use('/api/events', eventRoutes);
 app.use('/api/gallery', galleryRoutes);
-app.use('/api/notice', noticeRoutes);
+app.use('/api/notices', noticeRoutes);
 app.use('/api/teacher', teacherRoutes);
 app.use('/api/auth', authRoutes);
 

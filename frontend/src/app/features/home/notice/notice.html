@@ -2,17 +2,11 @@
   <div class="row">
     <div class="col-sm-1 bg-danger text-end">Notices: -</div>
     <div class="col-sm-11">
-      <marquee
-        behavior="scroll"
-        direction="left"
-        scrollamount="15"
-        class="notice"
-        onmouseover="this.stop();"
-        onmouseout="this.start();"
-      >
-        Stay updated with the latest announcements and events happening at our
-        school.
-      </marquee>
+      <div class="notice-container">
+        <a routerLink="/notices" class="notice">
+          {{notices()}}
+        </a>
+      </div>
     </div>
   </div>
 </div>
