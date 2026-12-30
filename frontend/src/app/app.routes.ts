@@ -11,6 +11,7 @@ import { PrivacyPolicy } from './pages/privacy-policy/privacy-policy';
 import { Disclaimer } from './pages/disclaimer/disclaimer';
 import { Dashboard } from './dashboard/dashboard';
 import { Login } from './login/login';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
     {path:'', component:Home}, 
@@ -23,7 +24,7 @@ export const routes: Routes = [
     {path:'about', component:About},
     {path:'privacy-policy', component:PrivacyPolicy},
     {path:'disclaimer', component:Disclaimer},
-    {path:'dashboard', component:Dashboard},
+    {path:'dashboard', component:Dashboard, canActivate:[authGuard]},
     {path:'login', component:Login},
 
 

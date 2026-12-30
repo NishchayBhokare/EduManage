@@ -8,76 +8,100 @@
           <h4 class="mb-0"><i class="fa fa-envelope me-2"></i>Contact Us</h4>
         </div>
         <div class="card-body p-4">
-          <form>
+          <form [formGroup]="contactForm" (ngSubmit)="submitForm()">
             <div class="mb-3">
               <label for="name" class="form-label"
-                ><i class="fa fa-user me-1"></i>Name</label
+                ><i class="fa fa-user me-1"></i>Name <span class="text-danger">*</span></label
               >
               <input
                 type="text"
                 class="form-control"
                 id="name"
                 name="name"
+                formControlName="name"
                 placeholder="Your Name"
                 required
               />
+
+              @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+                <div class="text-danger" >Name is required</div>
+              }
             </div>
             <div class="mb-3">
               <label for="email" class="form-label"
-                ><i class="fa fa-envelope me-1"></i>Email</label
+                ><i class="fa fa-envelope me-1"></i>Email<span class="text-danger">*</span></label
               >
               <input
                 type="email"
                 class="form-control"
                 id="email"
                 name="email"
+                formControlName="email"
                 placeholder="you@example.com"
                 required
               />
+              @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+                <div class="text-danger">Email is required</div>
+              }
             </div>
             <div class="mb-3">
               <label for="phone" class="form-label"
-                ><i class="fa fa-phone me-1"></i>Phone</label
+                ><i class="fa fa-phone me-1"></i>Phone<span class="text-danger">*</span></label
               >
               <input
                 type="tel"
                 class="form-control"
                 id="phone"
                 name="phone"
+                formControlName="phone"
                 placeholder="+91-9876543210"
                 required
               />
+
+              @if (contactForm.get('phone')?.invalid && contactForm.get('phone')?.touched) {
+                <div class="text-danger">Phone is required</div>
+              }
             </div>
             <div class="mb-3">
               <label for="subject" class="form-label"
-                ><i class="fa fa-book me-1"></i>Subject</label
+                ><i class="fa fa-book me-1"></i>Subject<span class="text-danger">*</span></label
               >
               <input
                 type="text"
                 class="form-control"
                 id="subject"
                 name="subject"
+                formControlName="subject"
                 placeholder="Subject"
                 required
               />
+              @if (contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched) {
+                <div class="text-danger">Subject is required</div>
+              }
             </div>
             <div class="mb-3">
               <label for="message" class="form-label"
-                ><i class="fa fa-comment me-1"></i>Message</label
+                ><i class="fa fa-comment me-1"></i>Message<span class="text-danger">*</span></label
               >
               <textarea
                 class="form-control"
                 id="message"
                 name="message"
                 rows="4"
+                formControlName="message"
                 placeholder="Type your message here..."
                 required
               ></textarea>
+              @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+                <div class="text-danger">Message is required</div>
+              }
             </div>
             <div class="d-grid">
               <button
                 type="submit"
+                [disabled]="contactForm.invalid"
                 class="btn btn-primary background btn-lg rounded-pill"
+                /* (click)="submitForm()" we can use click event too for submit form. */
               >
                 <i class="fa fa-paper-plane me-2"></i>Send Message
               </button>

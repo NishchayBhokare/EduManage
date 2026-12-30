@@ -76,7 +76,8 @@ router.post('/login', async(req,res)=>{
         return res.status(200).json(
             {status:'Y', 
             message:'Login Successful', 
-            user:{ id:user._id, name:user.name, email:user.email, token:token}
+            token:token,
+            user:{ id:user._id, name:user.name, email:user.email}
         });
     }
     catch(error){

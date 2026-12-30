@@ -18,22 +18,28 @@
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td>Event 1</td>
-      <td>2023-10-01</td>
-      <td>
-        <img src="photo1.jpg" alt="Event 1" class="img-thumbnail" />
-        <img src="photo2.jpg" alt="Event 1" class="img-thumbnail" />
-      </td>
-      <td class="text-end">
-        <i
-          class="fa fa-pencil me-4"
-          data-bs-toggle="modal"
-          data-bs-target="#myModal"
-        ></i>
-        <i class="fa fa-trash text-danger"></i>
-      </td>
-    </tr>
+    @for (gallery of galleryArray(); track gallery._id) {
+  
+      <tr>
+        <td>{{gallery.title}}</td>
+        <td>{{gallery.date | date}}</td>
+        <td>
+          @for (image of gallery.images; track $index) {
+            <img style="height: 100px;" [src]=image />
+          }          
+        </td>
+        <td class="text-end">
+          <i
+            class="fa fa-pencil me-4 edit"
+            data-bs-toggle="modal"
+            data-bs-target="#myModal"
+
+            (click)="editGallery(gallery)"
+          ></i>
+          <i class="fa fa-trash text-danger delete" (click)="deleteGallery(gallery)"></i>
+        </td>
+      </tr>
+    }
   </tbody>
 </table>
 
@@ -53,7 +59,7 @@
 
       <!-- Modal body -->
       <div class="modal-body">
-        <form>
+        <form [formGroup]="galleryForm" >
           <div class="row">
             <!-- Part 1: Event Details -->
             <div class="col-md-12">
@@ -62,13 +68,15 @@
                 <input
                   type="text"
                   class="form-control"
+                  formControlName="title"
                   id="eventTitle"
                   placeholder="Enter event title"
                 />
               </div>
               <div class="mb-3">
-                <label for="eventDate" class="form-label">Event Date</label>
-                <input type="date" class="form-control" id="eventDate" />
+                <label for="eventDate" class="form-label" >Event Date</label>
+                <input type="date" class="form-control" id="eventDate" formControlName="date"
+                 />
               </div>
               <div class="mb-3">
                 <label for="location" class="form-label"
@@ -78,6 +86,7 @@
                   type="text"
                   class="form-control"
                   id="images"
+                  formControlName="imagesUrl"
                   placeholder="Enter image URLs"
                 />
               </div>
@@ -87,7 +96,9 @@
         <!-- Modal footer -->
         <div class="modal-footer">
           <button
-            type="button"
+            type="submit"
+            (click)="submitForm()"
+            [disabled]="galleryForm.invalid"
             class="btn btn-danger background btn-sm"
             data-bs-dismiss="modal"
           >

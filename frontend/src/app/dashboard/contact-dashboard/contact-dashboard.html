@@ -10,22 +10,27 @@
     </tr>
   </thead>
   <tbody>
+    @for (contact of contactArray(); track $index) {
     <tr>
-      <td>John</td>
-      <td>Doe</td>
-      <td>Doe</td>
-      <td>Doe</td>
-      <td>Doe</td>
-      <td class="text-end">
-        <!-- <i class="fa fa-pencil me-4"></i> -->
-        <i
-          class="fa fa-eye me-4"
-          data-bs-toggle="modal"
-          data-bs-target="#myModal"
-        ></i>
-        <i class="fa fa-trash text-danger"></i>
-      </td>
-    </tr>
+
+        <td>{{contact.name}}</td>
+        <td>{{contact.email}}</td>
+        <td>{{contact.phone}}</td>
+        <td>{{contact.subject}}</td>
+        <td>{{contact.message | slice:0:40}}{{contact.message.length > 40? '.....': ''}}</td>
+        <td class="text-end">
+          <!-- <i class="fa fa-pencil me-4"></i> -->
+          <i
+            class="fa fa-eye me-4"
+            data-bs-toggle="modal"
+            data-bs-target="#myModal"
+            (click)="onContactClick(contact)"
+          ></i>
+          <i class="fa fa-trash text-danger deleteBtn" (click)="onDeleteContact(contact)"></i>
+        </td>
+                
+      </tr>
+    }
   </tbody>
 </table>
 
@@ -47,28 +52,27 @@
       <div class="modal-body">
         <div class="mb-1">
           <label for="name" class="form-label"
-            ><i class="fa fa-user me-1"></i>Name : John Doe
+            ><i class="fa fa-user me-1"></i>Name : {{selectedContact.name}}
           </label>
         </div>
         <div class="mb-1">
           <label for="email" class="form-label"
-            ><i class="fa fa-envelope me-1"></i>Email : John.Doeexample.com
+            ><i class="fa fa-envelope me-1"></i>Email : {{selectedContact.email}}
           </label>
         </div>
         <div class="mb-1">
           <label for="phone" class="form-label"
-            ><i class="fa fa-phone me-1"></i>Phone : +91-9876543210
+            ><i class="fa fa-phone me-1"></i>Phone : {{selectedContact.phone}}
           </label>
         </div>
         <div class="mb-1">
           <label for="subject" class="form-label"
-            ><i class="fa fa-tag me-1"></i>Subject : Inquiry about Admission
+            ><i class="fa fa-tag me-1"></i>Subject : {{selectedContact.subject}}
           </label>
         </div>
         <div class="mb-1">
           <label for="message" class="form-label"
-            ><i class="fa fa-comment me-1"></i>Message : Hello, I would like to
-            know more about the admission process.
+            ><i class="fa fa-comment me-1"></i>Message : {{selectedContact.message}}
           </label>
         </div>
 
