@@ -41,11 +41,23 @@ export class Api {
         return this.http.post(`${environment.apiUrl}/gallery`, gallery);
     }
 
+    createEvent(event:any){
+        return this.http.post(`${environment.apiUrl}/events`, event);
+    }
+
     deleteGallery(id:any){
         return this.http.delete(`${environment.apiUrl}/gallery/${id}`);
     }
 
-    editGallery(gallery:any){
-        return this.http.put(`${environment.apiUrl}/gallery/${gallery._id}`,gallery)
+    deleteEvent(id:any){
+        return this.http.delete(`${environment.apiUrl}/events/${id}`);
+    }
+
+    editGallery(gallery:any, id:any){
+        return this.http.put(`${environment.apiUrl}/gallery/${id}`,gallery)
+    }
+    
+    editEvent(event:any, id:any){
+        return this.http.put(`${environment.apiUrl}/events/${id}`, event);
     }
 }

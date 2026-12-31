@@ -4,8 +4,9 @@
     class="btn bg-primary btn-sm background text-white"
     data-bs-toggle="modal"
     data-bs-target="#myModal"
+    (click)="isEdit.set(false); galleryForm.reset()"
   >
-    <i class="fa fa-plus"></i> Add Gallery Event
+    <i class="fa fa-plus" ></i> Add Gallery Event
   </a>
 </div>
 <table class="table">

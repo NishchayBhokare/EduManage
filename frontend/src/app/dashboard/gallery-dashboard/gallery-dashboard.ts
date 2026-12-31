@@ -14,7 +14,7 @@ export class GalleryDashboard {
   apiService = inject(Api);
   galleryArray = signal<any>([]);
   galleryForm:FormGroup;
-  editGalleryFlag = signal<boolean>(false);
+  isEdit = signal<boolean>(false);
   editGalleryId = signal<any>('');
 
   constructor(private fb:FormBuilder){
@@ -49,7 +49,7 @@ export class GalleryDashboard {
   }
 
   submitForm(){
-    if(this.editGalleryFlag()){
+    if(this.isEdit()){
       this.submitUpdatedGallery();
     }
     else{
@@ -74,13 +74,11 @@ export class GalleryDashboard {
     })
   }
 
+
   editGallery(gallery:any){
 
     this.editGalleryId.set(gallery._id);
-    this.editGalleryFlag.set(true);
-    // this.galleryForm.get('title')?.setValue(gallery.title);
-    // this.galleryForm.get('imagesUrl')?.setValue(gallery.imagesUrl);
-    // this.galleryForm.get('date')?.setValue(formatDate(gallery.date, 'yyyy-MM-dd', 'en-US'));
+    this.isEdit.set(true);
 
     //optimised way.
     this.galleryForm.patchValue({
@@ -91,7 +89,7 @@ export class GalleryDashboard {
   }
 
   submitUpdatedGallery(){
-    this.apiService.editGallery(this.galleryForm.value).subscribe({
+    this.apiService.editGallery(this.galleryForm.value, this.editGalleryId()).subscribe({
       next:(response:any)=>{
 
         if(response && response['status']=='Y'){
