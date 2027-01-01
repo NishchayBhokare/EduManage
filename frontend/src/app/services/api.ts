@@ -45,6 +45,10 @@ export class Api {
         return this.http.post(`${environment.apiUrl}/events`, event);
     }
 
+    createNotice(notice:any){
+        return this.http.post(`${environment.apiUrl}/notices`, notice);
+    }
+
     deleteGallery(id:any){
         return this.http.delete(`${environment.apiUrl}/gallery/${id}`);
     }
@@ -60,4 +64,14 @@ export class Api {
     editEvent(event:any, id:any){
         return this.http.put(`${environment.apiUrl}/events/${id}`, event);
     }
+
+    updateNotice(notice:any, id:any){
+        return this.http.put(`${environment.apiUrl}/notices/${id}`, notice);
+    }
+
+    deleteNotice(id:any){
+        return this.http.delete(`${environment.apiUrl}/notices/${id}`);
+    }
+
+    
 }
